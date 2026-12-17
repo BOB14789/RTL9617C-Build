@@ -44,10 +44,13 @@ jobs:
       env:
         DEBIAN_FRONTEND: noninteractive
       run: |
-        # 停止 runner 自带的 snapd 后台刷新，避免 snap 下载卡住初始化（与编译无关）
+        # 移除 firefox 过渡包 + snapd，避免安装 firefox snap 时连不上商店卡住 30 分钟（与编译无关）
         sudo systemctl stop snapd.service snapd.socket 2>/dev/null || true
         sudo systemctl disable snapd.service snapd.socket 2>/dev/null || true
+        sudo systemctl mask snapd.service snapd.socket 2>/dev/null || true
         sudo pkill -9 snapd 2>/dev/null || true
+        sudo apt-get purge -y firefox snapd 2>/dev/null || true
+        sudo rm -f /usr/bin/snap /snap/bin/firefox 2>/dev/null || true
         sudo rm -rf /etc/apt/sources.list.d/* /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
         sudo docker image prune --all --force
         sudo bash -c 'bash <(curl -s https://build-scripts.immortalwrt.org/init_build_environment.sh)'
