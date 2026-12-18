@@ -10,7 +10,7 @@
 # See /LICENSE for more information.
 #
 
-name: ponwrt-rtl9617c Builder
+name: RTL9617c Builder
 
 on:
   repository_dispatch:
