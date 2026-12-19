@@ -18,3 +18,7 @@
 
 # Modify hostname
 #sed -i 's/OpenWrt/P3TERX-Router/g' package/base-files/files/bin/config_generate
+
+# ============ 自动勾选honk编译进固件 ============
+sed -i 's/# CONFIG_PACKAGE_honk is not set/CONFIG_PACKAGE_honk=y/g' .config
+sed -i 's/# CONFIG_PACKAGE_luci-app-honk is not set/CONFIG_PACKAGE_luci-app-honk=y/g' .config
